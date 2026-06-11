@@ -1,0 +1,384 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f6f7f9;
+  color: #16202a;
+  font-synthesis: none;
+  letter-spacing: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app-shell {
+  min-height: 100vh;
+  background:
+    linear-gradient(120deg, rgba(25, 116, 210, 0.12), transparent 34%),
+    linear-gradient(315deg, rgba(7, 148, 107, 0.12), transparent 30%),
+    #f6f7f9;
+  padding: 32px;
+}
+
+.workspace {
+  width: min(1160px, 100%);
+  margin: 0 auto;
+}
+
+.topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #0d766e;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0;
+  max-width: 760px;
+  font-size: clamp(2rem, 5vw, 4.4rem);
+  line-height: 0.96;
+  letter-spacing: 0;
+}
+
+h2 {
+  margin-bottom: 16px;
+  font-size: 1.05rem;
+}
+
+.transfer-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(320px, 0.8fr);
+  gap: 18px;
+}
+
+.panel {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #d8e0e8;
+  border-radius: 8px;
+  padding: 22px;
+  box-shadow: 0 18px 50px rgba(26, 40, 56, 0.08);
+}
+
+.primary-panel {
+  min-height: 510px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.mode-row {
+  display: flex;
+  gap: 8px;
+  padding: 4px;
+  width: max-content;
+  background: #e8eef3;
+  border-radius: 8px;
+}
+
+.mode {
+  min-width: 96px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  color: #536170;
+  text-align: center;
+  font-weight: 800;
+}
+
+.mode.active {
+  background: #ffffff;
+  color: #16202a;
+  box-shadow: 0 5px 18px rgba(30, 44, 58, 0.08);
+}
+
+.drop-zone {
+  flex: 1;
+  min-height: 290px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
+  border: 2px dashed #9db0c2;
+  border-radius: 8px;
+  background: #f9fbfc;
+  color: #253442;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.drop-zone:hover {
+  border-color: #1974d2;
+  background: #f5faff;
+}
+
+.drop-zone input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.drop-zone span {
+  max-width: min(90%, 520px);
+  overflow-wrap: anywhere;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.drop-zone small {
+  color: #667586;
+}
+
+.invite-box {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 42px;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #d7e0e8;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.invite-box input {
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  color: #263543;
+}
+
+.invite-box button,
+.action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.invite-box button {
+  height: 38px;
+  background: #eef3f8;
+  color: #203040;
+}
+
+.action-button {
+  min-height: 48px;
+  gap: 10px;
+  padding: 0 18px;
+  background: #152233;
+  color: #ffffff;
+  font-weight: 850;
+}
+
+.action-button:disabled {
+  cursor: not-allowed;
+  background: #9aa8b6;
+}
+
+.receiver-state {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
+  min-height: 380px;
+  text-align: center;
+}
+
+.receiver-state p {
+  max-width: 430px;
+  color: #5f6d7b;
+  line-height: 1.6;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  max-width: 100%;
+  padding: 10px 12px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #d8e0e8;
+  color: #314254;
+  font-weight: 800;
+  box-shadow: 0 10px 28px rgba(26, 40, 56, 0.08);
+}
+
+.status-pill.connected {
+  color: #08785f;
+}
+
+.status-pill.error {
+  color: #ba2d2d;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.progress {
+  height: 13px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e5ebf1;
+}
+
+.progress > div {
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #1974d2, #0d9d72);
+  transition: width 180ms ease;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.metric {
+  min-height: 82px;
+  padding: 14px;
+  border: 1px solid #dbe3ea;
+  border-radius: 8px;
+  background: #fbfcfd;
+}
+
+.metric span,
+.event-list span {
+  display: block;
+  margin-bottom: 7px;
+  color: #687686;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.metric strong {
+  overflow-wrap: anywhere;
+  font-size: 1.35rem;
+}
+
+.event-list {
+  display: grid;
+  gap: 10px;
+}
+
+.event-list div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid #e4e9ee;
+}
+
+.event-list strong {
+  min-width: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.error {
+  margin: 16px 0 0;
+  padding: 12px;
+  border-radius: 8px;
+  background: #fff1f1;
+  color: #a32424;
+  font-weight: 700;
+}
+
+@media (max-width: 860px) {
+  .app-shell {
+    padding: 20px;
+  }
+
+  .topbar,
+  .transfer-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    display: grid;
+  }
+
+  .transfer-layout {
+    display: grid;
+  }
+}
+
+@media (max-width: 520px) {
+  .app-shell {
+    padding: 14px;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  .mode-row,
+  .metrics-grid {
+    width: 100%;
+    grid-template-columns: 1fr;
+  }
+
+  .mode-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .mode {
+    min-width: 0;
+  }
+
+  .invite-box {
+    grid-template-columns: auto minmax(0, 1fr) 38px;
+  }
+
+  .event-list div {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .event-list strong {
+    text-align: left;
+  }
+}
