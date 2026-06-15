@@ -1,0 +1,7 @@
+{
+  "buildCommand": "npm run build --prefix client",
+  "outputDirectory": "client/dist",
+  "env": {
+    "VITE_SIGNALING_URL": "@vite_signaling_url"
+  }
+}
