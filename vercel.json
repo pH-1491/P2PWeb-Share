@@ -1,4 +1,4 @@
 {
-  "buildCommand": "npm run build --prefix client",
+  "buildCommand": "npm install && npm run build --prefix client",
   "outputDirectory": "client/dist"
 }
